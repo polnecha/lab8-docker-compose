@@ -57,49 +57,49 @@ curl -fsS http://127.0.0.1:3000/api/health
 
 Команда `docker compose version` выводит установленную версию Compose.
 
-![Версия Docker Compose](screenshots/1_compose_version.png)
+![Версия Docker Compose](1_compose_version.png)
 
 ### 2. Запуск Flask и Redis, проверка счётчика
 
 Оба сервиса запущены. При последовательных запросах к главной странице счётчик увеличивается.
 
-![Сервисы Flask и Redis и проверка через curl](screenshots/2_flask_redis_curl.png)
+![Сервисы Flask и Redis и проверка через curl](2_flask_redis_curl.png)
 
 ### 3. Настройка проброса портов в VirtualBox
 
 Добавлены правила для доступа из Windows к Flask, Grafana и Prometheus.
 
-![Правила проброса портов VirtualBox](screenshots/3_vbox_ports.png)
+![Правила проброса портов VirtualBox](3_vbox_ports.png)
 
 ### 4. Проверка Flask в браузере Windows
 
 По адресу `http://127.0.0.1:8000/` открывается веб-страница со счётчиком.
 
-![Страница Flask в браузере](screenshots/4_flask_browser.png)
+![Страница Flask в браузере](4_flask_browser.png)
 
 ### 5. Запуск Prometheus и Grafana
 
 Оба контейнера имеют статус `Up`. Prometheus сообщает о готовности, а проверка Grafana возвращает `"database": "ok"`.
 
-![Запуск и проверка стека мониторинга](screenshots/5_monitoring_stack.png)
+![Запуск и проверка стека мониторинга](5_monitoring_stack.png)
 
 ### 6. Проверка источника данных Prometheus в Grafana
 
 В Grafana Explore запрос `up{job="prometheus"}` возвращает `1`. Grafana получает данные от Prometheus.
 
-![Метрика Prometheus в Grafana Explore](screenshots/6_grafana_prometheus.png)
+![Метрика Prometheus в Grafana Explore](6_grafana_prometheus.png)
 
 ### 7. Проверка Flask через Blackbox Exporter
 
 Blackbox получил HTTP-код `200` от Flask и вернул `probe_success 1`.
 
-![Успешная проверка Flask через Blackbox](screenshots/7_blackbox_probe.png)
+![Успешная проверка Flask через Blackbox](7_blackbox_probe.png)
 
 ### 8. Дашборд Blackbox Exporter
 
 На дашборде `Blackbox Exporter (HTTP prober)` видны статус Flask `UP`, код `200` и график длительности HTTP-проверок.
 
-![Дашборд Blackbox Exporter](screenshots/8_grafana_blackbox_dashboard.png)
+![Дашборд Blackbox Exporter](8_grafana_blackbox_dashboard.png)
 
 ## Дополнительное задание — метрики Flask
 
@@ -107,13 +107,13 @@ Blackbox получил HTTP-код `200` от Flask и вернул `probe_succ
 
 Запрос к `/metrics` вывел значение `view_count`. После открытия главной страницы счётчик вырос с `38` до `39`.
 
-![Проверка счётчика view_count через curl](screenshots/9_flask_metrics_endpoint.png)
+![Проверка счётчика view_count через curl](9_flask_metrics_endpoint.png)
 
 ### 10. Сбор метрики Flask в Prometheus
 
 На странице целей Prometheus задача `flask-metrics` имеет статус `UP`. Prometheus получает данные по адресу `http://10.0.2.15:8000/metrics`.
 
-![Цель flask-metrics на странице Prometheus](screenshots/10_prometheus_flask_target.png)
+![Цель flask-metrics на странице Prometheus](10_prometheus_flask_target.png)
 
 ### 11. График запросов Flask в секунду
 
@@ -125,4 +125,4 @@ rate(view_count{service="Flask-Redis-App"}[1m])
 
 На скриншоте видны график запросов и таблица Blackbox на одном дашборде.
 
-![График запросов Flask в секунду](screenshots/11_grafana_flask_visits.png)
+![График запросов Flask в секунду](11_grafana_flask_visits.png)
